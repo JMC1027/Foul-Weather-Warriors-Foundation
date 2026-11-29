@@ -1582,3 +1582,17 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
 .partnership-form .btn:disabled { cursor: not-allowed; background: #575757; border-color: #575757; transform: none; }
 .partnership-note { font-size: .92rem; color: #444; }
 @media (max-width: 600px) { .partnership-fields { grid-template-columns: minmax(0,1fr); } }
+
+/* Social links directly below the round homepage emblem. */
+.campaign-art .campaign-socials {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; margin:1rem 0 0;
+}
+.campaign-art .campaign-socials a {
+  min-height:44px; display:inline-flex; align-items:center; gap:.35rem;
+  padding:.35rem .55rem; color:#fff; border:1px solid #aaa;
+  text-transform:none; letter-spacing:normal; font:600 .9rem/1.2 system-ui,sans-serif;
+}
+.campaign-art .campaign-socials a:hover, .campaign-art .campaign-socials a:focus-visible {
+  color:var(--gold); border-color:var(--gold);
+}
+.campaign-art .campaign-socials svg { width:1rem; height:1rem; }
