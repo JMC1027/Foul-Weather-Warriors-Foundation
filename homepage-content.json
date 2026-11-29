@@ -1,0 +1,51 @@
+{
+  "photos": [
+    {
+      "src": "fwwf-community-stage.webp",
+      "alt": "A group posing together onstage with two dogs",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "src": "fwwf-community-outdoors.webp",
+      "alt": "Four friends standing together at an outdoor event",
+      "width": 840,
+      "height": 1120
+    },
+    {
+      "src": "fwwf-community-meal.webp",
+      "alt": "Four friends gathered around a table for a meal",
+      "width": 840,
+      "height": 1120
+    }
+  ],
+  "products": [
+    {
+      "href": "https://ghaahx-t0.myshopify.com/products/womens-relaxed-t-shirt",
+      "label": "Call Your Friends Tee",
+      "src": "https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&width=352",
+      "alt": "Black Call Your Friends women’s relaxed T-shirt",
+      "width": 352,
+      "height": 352,
+      "srcset": "https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&width=832 832w"
+    },
+    {
+      "href": "https://ghaahx-t0.myshopify.com/products/classic-hoodie",
+      "label": "Classic Hoodie",
+      "src": "https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&width=352",
+      "alt": "Black FWWF classic hoodie",
+      "width": 352,
+      "height": 352,
+      "srcset": "https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&width=832 832w"
+    },
+    {
+      "href": "https://ghaahx-t0.myshopify.com/products/dad-hat",
+      "label": "Dad Hat",
+      "src": "https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&width=352",
+      "alt": "Black FWWF dad hat",
+      "width": 352,
+      "height": 352,
+      "srcset": "https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&width=832 832w"
+    }
+  ]
+}
