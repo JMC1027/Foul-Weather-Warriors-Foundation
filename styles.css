@@ -1596,3 +1596,16 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   color:var(--gold); border-color:var(--gold);
 }
 .campaign-art .campaign-socials svg { width:1rem; height:1rem; }
+
+/* Keep the registration notice easy to find and read at the page bottom. */
+.home .site-footer .disclosure {
+  max-width: 72ch;
+  margin: 1.5rem auto 0;
+  padding: .85rem 1rem;
+  color: #e5e5e5;
+  border: 1px solid #686868;
+  border-radius: .35rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
