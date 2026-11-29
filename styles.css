@@ -1502,3 +1502,37 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   .app-feature-art { width: min(60%, 9.5rem); margin-inline: auto; padding: 1rem; }
   .crisis-bar span { flex-basis: 100%; text-align: center; }
 }
+
+/* Homepage supporter paths */
+.home main [id] { scroll-margin-top: 6rem; }
+.home .campaign-hero { padding-block-start: clamp(2.5rem, 5vw, 5rem); }
+.home .campaign-hero .hero-inner { align-items: center; }
+.home .campaign-copy h1 { max-width: 12ch; }
+.home .campaign-art { padding: clamp(.5rem, 2vw, 1.5rem); }
+.home .campaign-art img.campaign-emblem { width: min(100%, 23rem); }
+.campaign-event-link { flex-basis: 100%; color: var(--gold); font-weight: 700; padding-block: .65rem; text-decoration: underline; text-underline-offset: .22em; }
+.campaign-event-link:hover { color: #fff; }
+.support-ways { background: #f5f4ef; }
+.support-ways .section-title, .shop-feature .section-title, .sponsor-feature .section-title { color: inherit; }
+.support-ways .section-title::after, .shop-feature .section-title::after, .sponsor-feature .section-title::after { margin-inline: 0; }
+.support-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); margin-top: 1.75rem; }
+.support-card { display: flex; flex-direction: column; align-items: start; padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border: 1px solid #ddd9d0; border-top: 4px solid var(--red); color: var(--ink); }
+.support-card h3, .sponsor-contact h3 { font-size: 1.4rem; margin: 0 0 .55rem; }
+.support-card p { margin: 0 0 1rem; }
+.support-card a { margin-top: auto; padding-block: .55rem; color: var(--red-dk); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.support-card a[aria-disabled="true"] { color: #555; }
+.shop-feature { background: var(--ink); color: white; border-block: 3px solid var(--gold); }
+.shop-feature .eyebrow { color: var(--gold); }
+.shop-feature-grid, .sponsor-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 5vw, 4rem); }
+.shop-type { color: #fff; font: 700 clamp(2.5rem, 7vw, 5.3rem)/.96 var(--font-display); letter-spacing: -.02em; padding: 0 0 0 clamp(.85rem, 3vw, 1.75rem); border-left: 5px solid var(--red); }
+.shop-type span { color: var(--gold); }
+.shop-feature p:not(.eyebrow), .sponsor-feature p:not(.eyebrow) { max-width: 47ch; }
+.shop-feature .btn, .sponsor-contact .btn { margin-top: .5rem; white-space: normal; }
+.sponsor-contact { padding: clamp(1rem, 3vw, 1.8rem); border-top: 4px solid var(--gold); background: #fff; color: var(--ink); box-shadow: 0 4px 22px #11111112; }
+.footer-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; margin-bottom: 1.2rem; }
+.footer-paths a { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .support-grid, .shop-feature-grid, .sponsor-feature { grid-template-columns: minmax(0, 1fr); }
+  .home .campaign-copy h1 { margin-inline: auto; }
+  .shop-type { font-size: clamp(2.4rem, 11vw, 4rem); }
+}
