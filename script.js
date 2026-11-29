@@ -68,7 +68,7 @@
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
     youtube:   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.77a3 3 0 0 0-2.12-2.13C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.38.5A3 3 0 0 0 1.5 6.23C1 8.1 1 12 1 12s0 3.9.5 5.77a3 3 0 0 0 2.12 2.13c1.88.5 8.38.5 8.38.5s6.5 0 8.38-.5a3 3 0 0 0 2.12-2.13C23 15.9 23 12 23 12zM9.9 15.5v-7l6.1 3.5-6.1 3.5z"/></svg>'
   };
-  var SOCIAL_NAMES = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };
+  var SOCIAL_NAMES = { instagram: 'Instagram', threads: 'Threads', facebook: 'Facebook', youtube: 'YouTube' };
 
   function applyConfig() {
     var mailto = isTodo(cfg.email) ? null : 'mailto:' + cfg.email;
@@ -115,12 +115,12 @@
     });
 
     // Social icon rows
-    var links = Object.keys(SOCIAL_ICONS).filter(function (k) { return !isTodo(cfg[k]); });
+    var links = Object.keys(SOCIAL_NAMES).filter(function (k) { return !isTodo(cfg[k]); });
     $$('[data-socials]').forEach(function (row) {
       if (!links.length) { row.remove(); return; }
       row.innerHTML = links.map(function (k) {
         return '<a href="' + esc(cfg[k]) + '" target="_blank" rel="noopener">' +
-               SOCIAL_ICONS[k] + '<span>' + SOCIAL_NAMES[k] + '</span></a>';
+               (SOCIAL_ICONS[k] || '') + '<span>' + SOCIAL_NAMES[k] + '</span></a>';
       }).join('');
     });
   }
@@ -349,8 +349,8 @@
     var missing = [];
     if (isTodo(cfg.donateUrl)) missing.push('Donation link (CONFIG.donateUrl)');
     if (isTodo(cfg.ein))       missing.push('EIN number (CONFIG.ein)');
-    if (isTodo(cfg.facebook) && isTodo(cfg.instagram) && isTodo(cfg.youtube)) {
-      missing.push('At least one social link (CONFIG.facebook / instagram / youtube)');
+    if (isTodo(cfg.facebook) && isTodo(cfg.instagram) && isTodo(cfg.threads) && isTodo(cfg.youtube)) {
+      missing.push('At least one social link (CONFIG.facebook / instagram / threads / youtube)');
     }
     // Matches the placeholder title only, so a real album is never flagged.
     albums.forEach(function (a) {

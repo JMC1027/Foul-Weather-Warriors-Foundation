@@ -1557,3 +1557,62 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   .community-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-photos .community-lead { grid-column: 1 / -1; }
 }
+
+/* Paid sponsorship options */
+#sponsorship .section-title { color: var(--ink); }
+#sponsorship .section-title::after { margin-inline: 0; }
+.sponsor-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,1.6rem); margin-block:2rem; }
+.sponsor-options .support-card { min-width:0; }
+.sponsor-options ul { list-style:disc; padding-inline-start:1.25rem; margin:0; }
+.sponsor-options li + li { margin-top:.65rem; }
+.sponsor-inquiry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 2rem; }
+.sponsor-inquiry > div { flex:1 1 23rem; min-width:0; overflow-wrap:anywhere; }
+.sponsor-inquiry p:last-child { margin-bottom:0; }
+@media(max-width:700px) { .sponsor-options { grid-template-columns:minmax(0,1fr); } }
+
+/* Partnership inquiry */
+.partnership-form { margin-top: 1.3rem; }
+.partnership-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.25rem; margin-bottom: 1rem; }
+.partnership-form label { display: block; font-weight: 700; }
+.partnership-form label span { color: #555; font-weight: 400; font-size: .9rem; }
+.partnership-form input:not([type=hidden]), .partnership-form select, .partnership-form textarea { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .65rem .75rem; border: 1px solid #888; border-radius: .3rem; background: #fff; color: #111; font: inherit; font-weight: 400; }
+.partnership-form textarea { resize: vertical; }
+.partnership-form [hidden] { display: none; }
+.partnership-form .btn { background: var(--red-dk); border-color: var(--red-dk); color: white; }
+.partnership-form .btn:disabled { cursor: not-allowed; background: #575757; border-color: #575757; transform: none; }
+.partnership-note { font-size: .92rem; color: #444; }
+@media (max-width: 600px) { .partnership-fields { grid-template-columns: minmax(0,1fr); } }
+
+/* Social links directly below the round homepage emblem. */
+.campaign-art .campaign-socials {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; margin:1rem 0 0;
+}
+.campaign-art .campaign-socials a {
+  min-height:44px; display:inline-flex; align-items:center; gap:.35rem;
+  padding:.35rem .55rem; color:#fff; border:1px solid #aaa;
+  text-transform:none; letter-spacing:normal; font:600 .9rem/1.2 system-ui,sans-serif;
+}
+.campaign-art .campaign-socials a:hover, .campaign-art .campaign-socials a:focus-visible {
+  color:var(--gold); border-color:var(--gold);
+}
+.campaign-art .campaign-socials svg { width:1rem; height:1rem; }
+
+/* Keep the registration notice easy to find and read at the page bottom. */
+.home .site-footer .disclosure {
+  max-width: 72ch;
+  margin: 1.5rem auto 0;
+  padding: .85rem 1rem;
+  color: #e5e5e5;
+  border: 1px solid #686868;
+  border-radius: .35rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+
+/* Track-day photos: keep the full frame rather than crop out people. */
+.track-gallery { display:grid; grid-template-columns:minmax(0,2.25fr) repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(.55rem,2vw,1rem); margin:1.5rem 0; }
+.track-gallery figure { margin:0; min-width:0; }
+.track-gallery img { display:block; width:100%; height:auto; border-radius:.4rem; }
+.track-gallery figcaption { margin-top:.4rem; font-size:.9rem; }
+@media(max-width:760px) { .track-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .track-gallery figure:first-child { grid-column:1/-1; } }
