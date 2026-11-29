@@ -46,6 +46,7 @@ const CONFIG = {
   // Social profiles. Leave "" to hide the icon entirely.
   facebook:  "https://www.facebook.com/profile.php?id=61560673681849",
   instagram: "https://www.instagram.com/foul_weather_warriors/",
+  threads:   "https://www.threads.com/@foul_weather_warriors",
   youtube:   ""
 };
 
