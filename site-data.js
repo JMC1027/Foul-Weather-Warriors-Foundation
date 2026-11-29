@@ -41,7 +41,7 @@ const CONFIG = {
   // Where the Apparel link in the menu goes (your merch store — Bonfire,
   // Shopify, etc.). While this is "" the menu shows "Apparel — Soon" and
   // it is not clickable. Paste the link and it goes live.
-  apparelUrl: "https://ghaahx-t0.myshopify.com/",
+  apparelUrl: "https://ghaahx-t0.myshopify.com/collections/all",
 
   // Social profiles. Leave "" to hide the icon entirely.
   facebook:  "https://www.facebook.com/profile.php?id=61560673681849",
