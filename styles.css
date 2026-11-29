@@ -1557,3 +1557,15 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   .community-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-photos .community-lead { grid-column: 1 / -1; }
 }
+
+/* Paid sponsorship options */
+#sponsorship .section-title { color: var(--ink); }
+#sponsorship .section-title::after { margin-inline: 0; }
+.sponsor-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,1.6rem); margin-block:2rem; }
+.sponsor-options .support-card { min-width:0; }
+.sponsor-options ul { list-style:disc; padding-inline-start:1.25rem; margin:0; }
+.sponsor-options li + li { margin-top:.65rem; }
+.sponsor-inquiry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 2rem; }
+.sponsor-inquiry > div { flex:1 1 23rem; min-width:0; overflow-wrap:anywhere; }
+.sponsor-inquiry p:last-child { margin-bottom:0; }
+@media(max-width:700px) { .sponsor-options { grid-template-columns:minmax(0,1fr); } }
