@@ -44,7 +44,7 @@
            drawer below once there are photos to show. See README. -->
       <!-- <a href="gallery.html">Meetups</a> -->
       <a href="https://ghaahx-t0.myshopify.com/" target="_blank" rel="noopener" data-apparel>Apparel</a>
-      <a href="#app">22-LIFE</a>
+      <a href="#app">Events on 22-LIFE</a>
     </nav>
     <!-- Every Donate link carries the real Zeffy address so it works even if
          the script does not load. CONFIG.donateUrl in site-data.js overrides it. -->
@@ -69,7 +69,8 @@
     <!-- The tee shirt store. CONFIG.apparelUrl in site-data.js overrides this. -->
     <a href="https://ghaahx-t0.myshopify.com/" target="_blank" rel="noopener" data-apparel>Apparel</a>
     <!-- <a href="gallery.html">Meetup Photos</a> -->   <!-- PARKED: see README -->
-    <a href="#app">22-LIFE App</a>
+    <a href="#app">Events on 22-LIFE</a>
+    <a href="#get-help">Get help now</a>
   </nav>
 
   <div class="drawer-cta">
@@ -90,58 +91,14 @@
     <div class="hero-bg" data-hero-bg aria-hidden="true"></div>
     <div class="hero-inner">
 
-      <!-- ---------- DONATION PANEL ---------- -->
-      <!-- The amounts come from DONATION in site-data.js. Picking one here
-           opens the real Zeffy form in a window on top of the page. -->
-      <form class="give" id="give" novalidate>
-        <h2 class="sr-only">Make a donation</h2>
-
-        <div class="give-tabs" role="tablist" aria-label="Donation frequency">
-          <button type="button" class="give-tab" role="tab" data-freq="once"
-                  id="give-tab-once" aria-selected="false" aria-controls="give-body">
-            One-time
-          </button>
-          <button type="button" class="give-tab" role="tab" data-freq="monthly"
-                  id="give-tab-monthly" aria-selected="false" aria-controls="give-body">
-            <svg class="give-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9z"/></svg>
-            Monthly
-          </button>
-        </div>
-
-        <div class="give-body" id="give-body" role="tabpanel">
-          <p class="give-pitch" data-give-pitch></p>
-
-          <div class="give-amounts" data-give-amounts role="group" aria-label="Suggested amounts"></div>
-
-          <div class="give-custom">
-            <span class="give-cur" aria-hidden="true">$</span>
-            <label class="sr-only" for="give-amount">Donation amount in US dollars</label>
-            <input class="give-input" id="give-amount" name="amount" type="number"
-                   inputmode="decimal" min="1" step="1" autocomplete="off" />
-            <span class="give-usd">USD</span>
-          </div>
-
-          <label class="give-check">
-            <input type="checkbox" id="give-dedicate" />
-            <span>Dedicate this donation</span>
-          </label>
-
-          <div class="give-dedication" id="give-dedication" hidden>
-            <label class="sr-only" for="give-honoree">Who is this donation in honor of?</label>
-            <input class="give-input give-input--text" id="give-honoree" type="text"
-                   maxlength="80" placeholder="In honor of&hellip;" autocomplete="off" />
-            <p class="give-hint">You&rsquo;ll be able to add this on the next screen.</p>
-          </div>
-
-          <button class="btn btn-primary btn-lg give-submit" type="submit">
-            <span data-give-cta>Donate</span>
-          </button>
-
-          <p class="give-note">
-            100% of your gift reaches the mission &mdash; our donation platform charges us nothing.
-          </p>
-        </div>
-      </form>
+      <section class="give" id="support-mission" aria-labelledby="give-title">
+        <h2 class="section-title" id="give-title">Support the mission</h2>
+        <p>Help Foul Weather Warriors Foundation bring veterans and service members together.</p>
+        <a class="btn btn-primary btn-lg give-submit"
+           href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations"
+           target="_blank" rel="noopener" data-donate>Donate through Zeffy</a>
+        <p class="give-note">Choose a one-time or monthly gift on Zeffy.</p>
+      </section>
 
       <!-- ---------- WORDMARK ---------- -->
       <div class="hero-copy">
@@ -157,9 +114,8 @@
           We fight veteran isolation through reconnection, community, and direct action.
           We bring veterans and service members back together.
         </p>
-        <a class="btn btn-primary hero-support"
-           href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations"
-           target="_blank" rel="noopener" data-donate-raw>Support the mission</a>
+        <a class="btn btn-ghost hero-support" href="#app">Find events on 22-LIFE</a>
+        <a class="btn btn-quiet hero-support" href="#get-help">Get help now</a>
       </div>
 
       <!-- Florida solicitation disclosure. Required wherever donations are
@@ -176,6 +132,28 @@
   </header>
 
 
+
+  <section class="band band--tint" id="get-help" aria-labelledby="help-title">
+    <div class="wrap wrap--narrow center">
+      <h2 class="section-title" id="help-title">Need support now?</h2>
+      <p class="section-intro">The Veterans Crisis Line is free, confidential, and available 24/7. No app or VA enrollment required.</p>
+      <a class="btn btn-ghost" href="tel:988">Call 988, then press 1</a>
+      <a class="btn btn-quiet" href="sms:838255">Text 838255</a>
+      <p><a href="https://www.veteranscrisisline.net/get-help-now/call/">About the Veterans Crisis Line</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="why-it-matters" aria-labelledby="why-title">
+    <div class="wrap wrap--narrow center">
+      <h2 class="section-title" id="why-title">Call Your Friends. Don’t wait for a reason.</h2>
+      <p class="section-intro">The U.S. Department of Veterans Affairs reported that <strong>6,488 U.S. veterans died by suicide in 2024</strong>, an average of <strong>17.7 per day</strong>. In Florida, <strong>592 veterans</strong> died by suicide that year.</p>
+      <p><a href="https://www.mentalhealth.va.gov/suicide_prevention/data.asp">VA national report</a> · <a href="https://www.mentalhealth.va.gov/docs/data-sheets/2026/State_Data_Sheets_2026_Florida.pdf">VA Florida data</a></p>
+      <h3>How we fight isolation</h3>
+      <p>We bring veterans and service members together through free meetups and shared experiences. Between events, we encourage people to make the call, keep checking in, and help each other find support when they need it.</p>
+      <p><a href="https://www.cdc.gov/suicide/resources/prevention.html">Why social connection matters for suicide prevention</a></p>
+      <a class="btn btn-ghost" href="#app">Find events on 22-LIFE</a>
+    </div>
+  </section>
 
   <!-- ============================ IMPACT ============================ -->
   <!-- Hidden until you add numbers to IMPACT in site-data.js. -->
@@ -197,7 +175,6 @@
         and direct veteran support.
       </p>
       <p class="donate-line">The mission comes first.</p>
-      <!-- Opens the donation form in a window over the page. -->
       <a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" target="_blank" rel="noopener" data-donate>Support the mission</a>
     </div>
   </section>
@@ -231,8 +208,7 @@
         <img src="images/22life-app-icon.png" alt="22-LIFE" width="320" height="320" />
       </h2>
       <p class="section-intro">
-        Download the 22-LIFE app for up-to-date information on FWWF meetups, free events,
-        contests, giveaways, and more.
+        All FWWF meetups and events are listed in the 22-LIFE app. Download 22-LIFE to see what’s coming up and how to join.
       </p>
       <div class="app-badges">
         <a class="app-badge" href="https://apps.apple.com/us/app/id6776245159"
@@ -300,23 +276,6 @@
   </div>
 </footer>
 
-
-<!-- ============================ DONATION WINDOW ============================ -->
-<!-- The real donation form, loaded in place so nobody leaves the site.
-     It only loads once somebody actually opens it. -->
-<div class="give-modal" id="give-modal" hidden>
-  <div class="give-modal-panel" role="dialog" aria-modal="true" aria-labelledby="give-modal-title">
-    <div class="give-modal-head">
-      <h2 class="give-modal-title" id="give-modal-title">Complete your donation</h2>
-      <button class="give-modal-close" id="give-modal-close" type="button" aria-label="Close donation window">&times;</button>
-    </div>
-    <p class="give-modal-recap" data-give-recap></p>
-    <div class="give-modal-frame" id="give-modal-frame"></div>
-    <p class="give-modal-foot">
-      <a href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" data-donate-raw target="_blank" rel="noopener">Form not loading? Open it in a new tab.</a>
-    </p>
-  </div>
-</div>
 
 <script src="site-data.js"></script>
 <script src="script.js"></script>
