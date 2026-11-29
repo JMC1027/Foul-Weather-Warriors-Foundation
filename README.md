@@ -44,8 +44,8 @@ const CONFIG = {
   apparelUrl:    "",                           // ← merch store link
   email:         "",
   ein:           "41-4111270",
-  facebook:      "",
-  instagram:     "",
+  facebook:      "https://www.facebook.com/...",
+  instagram:     "https://www.instagram.com/...",
   youtube:       ""
 };
 ```
@@ -63,8 +63,8 @@ const CONFIG = {
   Leave it empty and a dark storm backdrop is used instead. A landscape photo
   around 2000px wide works best; the left third sits behind the donation panel,
   so put the people on the **right** side of the frame.
-- **Social links** — paste the full profile URL. Leave one as `""` and that icon
-  simply won't appear.
+- **Social links** — paste the full profile URL. Leave one as `""` and that link
+  simply won't appear. They show in the footer and at the bottom of the menu.
 
 ---
 
@@ -119,7 +119,7 @@ const IMPACT = [
 ];
 ```
 
-`figure` is the large orange number, `label` is the line underneath. Three
+`figure` is the large red number, `label` is the line underneath. Three
 entries fit best; two or four also work.
 
 ---
@@ -187,6 +187,9 @@ belt of very different logos still reads as one strip. Transparent PNGs look
 best. The belt repeats the list as many times as it takes to fill the screen, so
 it keeps working whether you have two partners or twenty.
 
+**To hide the section**, empty the list (`const PARTNERS = [];`). With nothing
+to show, the whole "Our partners & donors" section stays off the page.
+
 ---
 
 ## Changing the words on the home page
@@ -209,20 +212,28 @@ Only change text **between** the `>` and `<` symbols. Leave the tags themselves 
 
 ## Changing the colors
 
-All colors are defined once at the top of `styles.css`:
+The colors come from the official logo and are defined once at the top of
+`styles.css`:
 
 ```css
 :root {
-  --bg:      #0b141a;   /* page background */
-  --surface: #12202a;   /* cards */
-  --accent:  #e8813c;   /* signal orange — buttons, links, highlights */
+  --red:  #F30415;   /* buttons and key headings */
+  --gold: #F9D802;   /* accents, dividers, highlights */
+  --ink:  #111111;   /* header, footer, body text */
   ...
 }
 ```
 
-Change `--accent` and the entire site follows. If you pick a new accent color, check that
-text on it is still readable — <https://webaim.org/resources/contrastchecker/> is free and
-takes ten seconds.
+The whole page is near-black with white text. The donation panel and the
+donation window are white cards on top of it. Two rules worth keeping if you
+ever adjust things:
+
+- **Gold only goes on black**, or is used as a bar or border. Gold text on a
+  white background is not readable.
+- **Small red text is avoided on black** (it is too dim); links and small
+  labels are gold there. Buttons and headings use the exact logo red.
+
+<https://webaim.org/resources/contrastchecker/> is free and takes ten seconds.
 
 ---
 
@@ -319,21 +330,24 @@ Netlify's side.
 
 ### The logo files
 
-All three are generated from `FWWF Logo.png` (the 1254×1254 original — keep it
-somewhere safe, it is not stored in this folder):
+| File | Where it appears |
+|---|---|
+| `images/logo.png` | The official logo (same as the letterhead), in the menu bar. 900×328, transparent background |
+| `images/og-card.jpg` | The preview image when someone shares a link on Facebook. The official logo on near-black, 1200×630 |
+| `images/logo-mark.png` | The browser tab icon. This is still the older round emblem — the official logo is too wide to read at tab-icon size |
+| `images/badge-app-store.svg`, `images/badge-google-play.png` | The official store badges for the 22-LIFE buttons. Use them as supplied; do not recolor or redraw them |
 
-| File | Where it appears | Size |
-|---|---|---|
-| `images/logo.jpg` | The large emblem on the home page | 760px, 145 KB |
-| `images/logo-mark.png` | The small mark in the menu bar, and the browser tab icon | 128px, 27 KB |
-| `images/og-card.jpg` | The preview image when someone shares a link on Facebook | 1200×630, 82 KB |
+If the logo is ever re-exported, save it over `images/logo.png` with a
+transparent background and rebuild `og-card.jpg` from it.
 
-The original is 2.7 MB, which is far too heavy to put on a web page — it would take
-several seconds to appear on a phone. If you ever re-export the logo, shrink it the same
-way rather than dropping the full-size file in.
+### Legal lines
 
-**The emblem is displayed as a circle.** The source image is a square with a black
-background; the site clips it to a round shape so it sits cleanly against the page.
+The footer carries the EIN and the Florida solicitation disclosure
+(registration no. CH83034). The disclosure also appears under the donation panel
+at the top of the home page. Florida requires that wording on any page that
+takes donations, so keep it word for word if you edit around it.
+
+The site deliberately lists no email address and no street address.
 
 ### The meetup photos are still placeholders
 
@@ -346,14 +360,7 @@ JPGs — the file extension doesn't matter as long as you update the names in
 
 ## Still to hand over
 
-- [x] ~~Logo~~ — done, in place on the home page, menu bar, and browser tab
 - [ ] Meetup photos, grouped by event
-- [ ] Donation platform link
-- [ ] Public contact email
-- [ ] 501(c)(3) EIN number
-- [ ] Facebook / Instagram / YouTube links
-- [x] ~~Confirm the exact legal organization name~~ — Foul Weather Warriors Foundation
 
-The menu bar and footer wordmark stay as **Foul Weather Warriors** (the everyday name);
-the full legal name **Foul Weather Warriors Foundation** is used in the intro paragraph
-and the 501(c)(3) / copyright lines. If that split is wrong, say so and it's a quick fix.
+The full legal name **Foul Weather Warriors Foundation** is used in the logo, the
+top banner, and the 501(c)(3) / copyright lines.

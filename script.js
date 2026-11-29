@@ -119,8 +119,8 @@
     $$('[data-socials]').forEach(function (row) {
       if (!links.length) { row.remove(); return; }
       row.innerHTML = links.map(function (k) {
-        return '<a href="' + esc(cfg[k]) + '" target="_blank" rel="noopener"' +
-               ' aria-label="' + SOCIAL_NAMES[k] + '">' + SOCIAL_ICONS[k] + '</a>';
+        return '<a href="' + esc(cfg[k]) + '" target="_blank" rel="noopener">' +
+               SOCIAL_ICONS[k] + '<span>' + SOCIAL_NAMES[k] + '</span></a>';
       }).join('');
     });
   }
@@ -356,7 +356,6 @@
     albums.forEach(function (a) {
       if (/replace me/i.test(a.title || '')) missing.push('Replace the example photo album');
     });
-    if (!partners.length) missing.push('Partners & donors list (PARTNERS in site-data.js)');
 
     // Nothing outstanding — the panel never renders.
     if (!missing.length) return;
@@ -415,10 +414,10 @@
     if (!track) return;
     var belt = track.parentNode;
 
-    if (!partners.length) {
-      belt.innerHTML = '<p class="empty-state">Partner and donor logos coming soon.</p>';
-      return;
-    }
+    // Nothing to show yet: the section stays hidden rather than sitting empty.
+    if (!partners.length) return;
+    var band = $('#partners');
+    if (band) band.hidden = false;
 
     function build() {
       // One copy has to be at least as wide as the screen, or the belt shows a

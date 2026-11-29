@@ -41,7 +41,7 @@ const CONFIG = {
   // Where the Apparel link in the menu goes (your merch store — Bonfire,
   // Shopify, etc.). While this is "" the menu shows "Apparel — Soon" and
   // it is not clickable. Paste the link and it goes live.
-  apparelUrl: "",
+  apparelUrl: "https://ghaahx-t0.myshopify.com/",
 
   // Social profiles. Leave "" to hide the icon entirely.
   facebook:  "https://www.facebook.com/profile.php?id=61560673681849",
@@ -114,7 +114,7 @@ const DONATION = {
    Leave this list empty and the whole section stays hidden, which is where it
    starts. Fill it in once you have figures you can stand behind.
 
-   "figure" is the big orange number, "label" is the line under it.
+   "figure" is the big red number, "label" is the line under it.
    Three entries fit best; two or four also work.
 
    const IMPACT = [
@@ -134,7 +134,7 @@ const IMPACT = [];
      - to use a logo, drop the file in images/partners/ and put the
        file name here, e.g. "acme.png"
 
-   Leave the list empty and the section says logos are coming soon.
+   Leave the list empty and the whole section stays hidden.
    -------------------------------------------------------------------------- */
 const PARTNERS = [
   {

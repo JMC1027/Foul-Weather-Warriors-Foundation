@@ -14,33 +14,20 @@
 
 /* ---------------------------------------------------------------- 1. Tokens */
 :root {
-  --bg:         #0b141a;   /* storm slate — page base */
-  --bg-deep:    #060d12;   /* darkest gradient stop */
-  --surface:    #12202a;   /* cards */
-  --surface-2:  #0e1a22;   /* alternating section bands */
-  --surface-3:  #16262f;   /* raised / hover */
+  /* Brand colours, taken from the official logo. */
+  --red:        #F30415;   /* buttons and key headings */
+  --red-dk:     #c8030f;   /* button hover, and small red text on white */
+  --gold:       #F9D802;   /* accents, dividers, highlights */
+  --gold-lt:    #ffe85c;
+  --ink:        #111111;   /* header, footer, body text */
 
-  --accent:     #e8813c;   /* signal orange */
-  --accent-lt:  #f5a765;
-  --accent-dk:  #b85f22;
-
-  --text:       #ffffff;
-  --muted:      #8b9aa6;
-  --border:     rgba(232, 129, 60, 0.22);
-  --border-soft:rgba(255, 255, 255, 0.09);
+  --bg:         var(--ink);/* page base: near-black throughout */
+  --bg-tint:    var(--ink);/* section bands: same as the page, no alternating shade */
+  --bg-deep:    var(--ink);
   --danger:     #d1483a;
-
-  /* Section tint that fades in and out at its own edges, so a band never
-     steps hard against the body gradient behind it. */
-  --tint-soft: linear-gradient(180deg,
-                 rgba(255, 255, 255, 0)     0%,
-                 rgba(255, 255, 255, 0.032) 14%,
-                 rgba(255, 255, 255, 0.032) 86%,
-                 rgba(255, 255, 255, 0)     100%);
 
   --radius:     10px;
   --radius-lg:  16px;
-  --shadow:     0 18px 50px rgba(0, 0, 0, 0.55);
 
   --wrap:       1100px;
   --pad-x:      1.5rem;
@@ -48,6 +35,47 @@
 
   --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
   --font-body:    'Barlow Condensed', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Light surfaces: the two white cards that sit on the dark page (the
+   donation panel and the donation window). */
+.give, .give-modal-panel {
+  --surface:    #ffffff;
+  --surface-2:  #f1f1ee;
+  --surface-3:  #fafaf8;
+  --field:      #fafaf8;
+  --text:       #111111;
+  --muted:      #595959;
+  --border:     #d6d6d2;
+  --border-soft:#dededa;
+  --accent:     var(--red-dk);
+  --accent-lt:  var(--red);
+  --on-accent:  #ffffff;
+  --wash:       rgba(243, 4, 21, 0.06);
+  --wash-strong:rgba(243, 4, 21, 0.11);
+  --shadow:     0 14px 40px rgba(0, 0, 0, 0.16);
+}
+/* color-scheme keeps the checkbox and inputs inside the white cards light */
+.give, .give-modal-panel { color: var(--text); color-scheme: light; }
+
+/* Dark surfaces: the whole page. Gold is the accent for small text and
+   links, since small red text is too dim on near-black. */
+:root, .site-nav, .drawer, .hero, .site-footer, .lightbox, .setup-panel {
+  --surface:    #1b1b1b;
+  --surface-2:  #1b1b1b;
+  --surface-3:  #242424;
+  --field:      rgba(255, 255, 255, 0.05);
+  --text:       #ffffff;
+  --muted:      #bdbdbd;
+  --border:     rgba(249, 216, 2, 0.4);
+  --border-soft:rgba(255, 255, 255, 0.18);
+  --accent:     var(--gold);
+  --accent-lt:  var(--gold-lt);
+  --on-accent:  var(--ink);
+  --wash:       rgba(249, 216, 2, 0.10);
+  --wash-strong:rgba(249, 216, 2, 0.18);
+  --shadow:     0 18px 50px rgba(0, 0, 0, 0.55);
+  color: var(--text);
 }
 
 
@@ -58,7 +86,7 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   /* keeps anchored sections clear of the sticky nav */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -72,9 +100,7 @@ body {
   font-weight: 400;
   line-height: 1.65;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 78% -8%, rgba(232, 129, 60, 0.11), transparent 58%),
-    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 42%, #0d1920 100%) fixed;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -115,14 +141,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   top: 0;
   z-index: 200;
   padding: 0.7rem 1.2rem;
-  background: var(--accent);
-  color: #10202a;
+  background: var(--gold);
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.skip-link:focus { left: 0.5rem; top: 0.5rem; color: #10202a; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; color: var(--ink); }
 
 .sr-only {
   position: absolute;
@@ -139,7 +165,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .band {
   padding: var(--band-y) var(--pad-x);
 }
-.band--tint { background: var(--tint-soft); }
+.band--tint { background: var(--bg-tint); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; }
 .wrap--narrow { max-width: 760px; }
@@ -150,14 +176,24 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: var(--accent);
+  color: var(--text);
   margin: 0 0 0.7rem;
 }
 
 .section-title {
   font-size: clamp(1.75rem, 4vw, 2.6rem);
   letter-spacing: 0.045em;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
+  color: var(--red);
+}
+/* short gold rule under each section heading */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 0.7rem auto 0;
+  background: var(--gold);
 }
 
 .section-intro {
@@ -187,7 +223,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .card--lift:hover,
 .card--lift:focus-within {
   transform: translateY(-3px);
-  border-color: rgba(232, 129, 60, 0.55);
+  border-color: var(--accent);
   background: var(--surface-3);
 }
 
@@ -227,11 +263,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   white-space: nowrap;
 }
 
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #10202a; }
-.btn-primary:hover { background: var(--accent-lt); border-color: var(--accent-lt); color: #10202a; transform: translateY(-1px); }
+.btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-dk); border-color: var(--red-dk); color: #fff; transform: translateY(-1px); }
 
 .btn-ghost { background: transparent; border-color: var(--accent); color: var(--accent); }
-.btn-ghost:hover { background: var(--accent); color: #10202a; transform: translateY(-1px); }
+.btn-ghost:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-1px); }
 
 .btn-quiet { background: transparent; border-color: var(--border-soft); color: var(--text); }
 .btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
@@ -249,39 +285,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem clamp(1rem, 3vw, 1.75rem);
-  background: rgba(11, 20, 26, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: var(--ink);
+  border-bottom: 3px solid var(--gold);
 }
 
-.logo {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  min-width: 0;              /* lets the nav shrink instead of overflowing */
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  line-height: 1.05;
-  color: var(--text);
-}
-.logo:hover { color: var(--text); }
-.logo-text { display: flex; align-items: baseline; gap: 0.45rem; min-width: 0; }
-.logo-text span { white-space: nowrap; }
-.logo b { color: var(--accent); font-weight: 700; white-space: nowrap; }
-
-/* The emblem is a round coin on an opaque dark square — clipping to a circle
-   drops the corners so it sits cleanly on the nav bar. */
-.logo-mark {
-  width: 38px;
-  height: 38px;
-  flex: none;
-  border-radius: 50%;
-  align-self: center;
-}
+/* The official logo. It has a transparent background and is drawn to sit on
+   either black or white. */
+.logo { display: flex; align-items: center; min-width: 0; }
+.logo img { width: auto; height: clamp(40px, 6vw, 48px); }
 
 .nav-right { display: flex; align-items: center; gap: 0.75rem; flex: none; }
 
@@ -402,7 +413,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .drawer-links a:hover {
   color: var(--accent);
-  background: rgba(232, 129, 60, 0.08);
+  background: var(--wash);
   border-left-color: var(--accent);
   padding-left: 0.9rem;
 }
@@ -423,9 +434,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: min(760px, calc(100svh - 4.5rem));
+  min-height: min(760px, calc(100svh - 5rem));
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad-x);
   overflow: hidden;
+  border-bottom: 4px solid var(--gold);
 }
 
 /* The backdrop and its scrim. CONFIG.heroImage sets background-image on this
@@ -440,34 +452,20 @@ ul { margin: 0; padding: 0; list-style: none; }
   background-repeat: no-repeat;
 }
 
-/* No photo yet: a storm sky with the accent breaking through on the right,
-   so the hero reads as finished rather than as a missing image. */
-.hero-bg:not(.has-photo) {
-  background-image:
-    radial-gradient(ellipse 58% 54% at 70% 30%, rgba(232, 129, 60, 0.30), transparent 70%),
-    radial-gradient(ellipse 44% 38% at 88% 6%,  rgba(245, 167, 101, 0.17), transparent 72%),
-    radial-gradient(ellipse 85% 65% at 10% 94%, rgba(18, 34, 44, 0.92), transparent 72%),
-    linear-gradient(160deg, #162934 0%, #101e27 38%, var(--bg-deep) 100%);
-}
+/* No photo yet: plain near-black, the same as the header above it. */
+.hero-bg:not(.has-photo) { background-image: none; }
 
-/* Darkens the photo from the left so the card keeps its contrast no matter
-   what gets dropped in. The second layer lifts the bottom edge into the page. */
+/* Darkens a photo from the left so the wordmark and card keep their contrast
+   no matter what gets dropped in. */
 .hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(6, 13, 18, 0.93) 0%, rgba(6, 13, 18, 0.78) 34%,
-                           rgba(6, 13, 18, 0.30) 64%, rgba(6, 13, 18, 0.18) 100%),
-    linear-gradient(180deg, rgba(6, 13, 18, 0.55) 0%, transparent 28%,
-                            transparent 62%, var(--bg) 100%);
+    linear-gradient(90deg, rgba(17, 17, 17, 0.93) 0%, rgba(17, 17, 17, 0.78) 34%,
+                           rgba(17, 17, 17, 0.30) 64%, rgba(17, 17, 17, 0.18) 100%);
 }
-/* With no photo the side scrim would only mud up the gradient. */
-/* With no photo there is nothing to darken for legibility — only the bottom
-   edge needs to fall away into the page. */
-.hero-bg:not(.has-photo)::after {
-  background: linear-gradient(180deg, transparent 0%, transparent 62%, var(--bg) 100%);
-}
+.hero-bg:not(.has-photo)::after { background: none; }
 
 .hero-inner {
   position: relative;
@@ -486,17 +484,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-sub {
   max-width: 46ch;
   font-size: 1.15rem;
-  color: #c3ced6;
+  color: #e6e6e6;
   margin-bottom: 0;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
 }
+
+/* The Florida solicitation disclosure. One copy sits under the donation panel
+   (spanning both hero columns), one in the footer. */
+.disclosure {
+  max-width: 100ch;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.hero-disclosure { grid-column: 1 / -1; }
+.site-footer .disclosure { margin: 1.25rem auto 0; }
 
 .badge {
   flex: none;
   padding: 0.3rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(232, 129, 60, 0.07);
+  background: var(--wash);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 500;
@@ -515,7 +525,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 2.5rem 1.5rem;
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--field);
   text-align: center;
   color: var(--muted);
   font-size: 1.1rem;
@@ -582,7 +592,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 3rem);
-  background: rgba(4, 9, 12, 0.94);
+  background: rgba(17, 17, 17, 0.95);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
@@ -629,7 +639,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: center;
   width: 48px;
   height: 48px;
-  background: rgba(11, 20, 26, 0.85);
+  background: rgba(17, 17, 17, 0.85);
   border: 1px solid var(--border);
   border-radius: 50%;
   color: var(--text);
@@ -638,7 +648,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
   transition: background 0.18s, color 0.18s, border-color 0.18s;
 }
-.lb-btn:hover { background: var(--accent); border-color: var(--accent); color: #10202a; }
+.lb-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .lb-close { top: clamp(0.75rem, 3vw, 1.75rem); right: clamp(0.75rem, 3vw, 1.75rem); }
 .lb-prev  { left:  clamp(0.5rem, 2vw, 1.5rem); top: 50%; transform: translateY(-50%); }
 .lb-next  { right: clamp(0.5rem, 2vw, 1.5rem); top: 50%; transform: translateY(-50%); }
@@ -646,46 +656,46 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 
 /* --------------------------------------------------------------- 10. Donate */
-.donate-band {
-  /* the glow is centred inside the band, not pinned to its top edge, so it
-     falls off before it reaches the boundary instead of starting hard */
-  background:
-    radial-gradient(ellipse 78% 62% at 50% 48%, rgba(232, 129, 60, 0.13), transparent 72%),
-    var(--tint-soft);
-}
+.donate-band { background: var(--bg-tint); }
 .donate-band .section-title { margin-bottom: 0.9rem; }
 
 
 /* -------------------------------------------------------------- 11. Contact */
 
-.socials { display: flex; justify-content: center; gap: 0.7rem; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 .socials a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  color: var(--muted);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
   transition: color 0.18s, border-color 0.18s, transform 0.18s, background 0.18s;
 }
 .socials a:hover {
-  color: #10202a;
+  color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
 }
-.socials svg { width: 20px; height: 20px; }
+.socials svg { width: 20px; height: 20px; flex: none; }
 
 
 
 
 /* --------------------------------------------------------------- 13. Footer */
 .site-footer {
-  padding: 2rem var(--pad-x) 1.75rem;
-  /* fades into the darker footer instead of starting on a hard edge */
-  background: linear-gradient(180deg, rgba(6, 13, 18, 0) 0%, var(--bg-deep) 18%);
+  padding: 2.25rem var(--pad-x) 2rem;
+  background: var(--ink);
+  border-top: 4px solid var(--gold);
   text-align: center;
 }
 
@@ -756,7 +766,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .setup-panel code {
   padding: 0.05em 0.35em;
   border-radius: 4px;
-  background: rgba(232, 129, 60, 0.14);
+  background: var(--wash-strong);
   color: var(--accent-lt);
   font-size: 0.95em;
 }
@@ -785,17 +795,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-wordmark { align-items: center; }
   .hw-sub { justify-content: center; }
   .story-quote { text-align: left; }
-  .hero-bg::after {
-    background: linear-gradient(180deg, rgba(6, 13, 18, 0.72) 0%, rgba(6, 13, 18, 0.82) 45%,
-                                        var(--bg) 100%);
-  }
+  .hero-bg.has-photo::after { background: rgba(17, 17, 17, 0.78); }
 }
 
 @media (max-width: 560px) {
   body { font-size: 1.03rem; }
-
-  /* stack the wordmark so the nav never forces the page wider than the screen */
-  .logo { flex-direction: column; align-items: flex-start; gap: 0; font-size: 1rem; }
 
   .nav-right .btn { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
   .hero-actions .btn { width: 100%; }
@@ -832,14 +836,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: clamp(1.05rem, 3.1vw, 1.85rem);
   font-weight: 600;
   letter-spacing: 0.17em;
-  color: var(--text);
+  color: var(--gold);
 }
 .hw-main {
   font-size: clamp(2.9rem, 8.6vw, 5.2rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: 0.015em;
-  color: var(--accent);
+  color: var(--red);
 }
 .hw-sub {
   display: flex;
@@ -847,7 +851,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   flex-wrap: wrap;
   gap: 0.5rem 0.85rem;
   font-weight: 500;
-  color: var(--text);
+  color: var(--gold);
 }
 .hw-sub-text {
   font-size: clamp(0.92rem, 2.3vw, 1.4rem);
@@ -874,7 +878,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   max-width: 34ch;
   margin: 0 auto;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.8vw, 1.6rem);
   font-weight: 500;
@@ -883,41 +887,21 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.3;
   color: var(--text);
 }
-.pledge em { color: var(--accent); font-style: normal; }
+.pledge em { color: var(--red); font-style: normal; }
 
 /* App store badges */
 .app-badges {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-}
-.app-badge {
-  display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.6rem 1.2rem;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  background: #000;
-  color: var(--text);
-  transition: border-color 0.18s, transform 0.18s;
+  gap: 1rem;
 }
-.app-badge:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
-.app-badge svg { width: 24px; height: 24px; flex: none; }
-.app-badge span { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
-.app-badge small {
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-.app-badge strong {
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
+/* The official store badges, used as supplied. Both render at the same
+   height; the gap above is the clear space the stores ask for. */
+.app-badge { display: block; border-radius: 8px; transition: transform 0.18s; }
+.app-badge:hover { transform: translateY(-2px); }
+.app-badge img { width: auto; height: 54px; }
 
 /* Partners & donors */
 .partner-grid {
@@ -937,13 +921,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--field);
   color: var(--text);
   transition: border-color 0.18s, transform 0.18s, background 0.18s;
 }
 .partner:hover {
   border-color: var(--accent);
-  background: rgba(232, 129, 60, 0.07);
+  background: var(--wash);
   transform: translateY(-3px);
 }
 
@@ -995,8 +979,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin: 0 auto;
   border-radius: 23%;
   border: 1px solid var(--border-soft);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
 }
+.app-logo-heading::after { display: none; }
 
 /* Social icons sit below the copyright line in the footer */
 .site-footer .socials { margin-top: 1.35rem; }
@@ -1023,7 +1008,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--text);
   transition: color 0.18s, background 0.18s;
 }
-.nav-links a:hover { color: var(--accent); background: rgba(232, 129, 60, 0.09); }
+.nav-links a:hover { color: var(--accent); background: var(--wash); }
 
 /* A menu item with nowhere to go yet: dimmed, not clickable, tagged. */
 .nav-links a.is-soon,
@@ -1061,12 +1046,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   padding: 1.5rem 1.5rem 1.35rem;
   border: 1px solid var(--border);
+  border-top: 5px solid var(--gold);
   border-radius: var(--radius-lg);
-  /* Semi-opaque over the photo rather than solid, so the backdrop still reads
-     through the card the way it does through a glass panel. */
-  background: rgba(14, 26, 34, 0.92);
-  backdrop-filter: blur(16px) saturate(120%);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -1099,7 +1081,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .give-tab[aria-selected="true"] {
   color: var(--text);
   border-color: var(--accent);
-  background: rgba(232, 129, 60, 0.13);
+  background: var(--wash-strong);
 }
 .give-heart { width: 15px; height: 15px; flex: none; color: var(--accent); }
 
@@ -1107,7 +1089,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin: 0 0 1.15rem;
   font-size: 1.02rem;
   line-height: 1.45;
-  color: #c3ced6;
+  color: var(--text);
 }
 
 /* --- amount buttons: three across, two rows, like the reference --- */
@@ -1121,7 +1103,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 0.6rem 0.25rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--field);
   color: var(--text);
   font-family: var(--font-display);
   font-size: 1.02rem;
@@ -1130,10 +1112,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
   transition: border-color 0.18s, background 0.18s, transform 0.15s;
 }
-.give-amount:hover { border-color: var(--accent); background: rgba(232, 129, 60, 0.09); }
+.give-amount:hover { border-color: var(--accent); background: var(--wash); }
 .give-amount[aria-pressed="true"] {
   border-color: var(--accent);
-  background: rgba(232, 129, 60, 0.18);
+  background: var(--wash-strong);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
@@ -1145,7 +1127,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--field);
   transition: border-color 0.18s;
 }
 .give-custom:focus-within { border-color: var(--accent); }
@@ -1188,7 +1170,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 0.6rem;
   margin: 0.95rem 0 0;
   font-size: 0.98rem;
-  color: #c3ced6;
+  color: var(--muted);
   cursor: pointer;
 }
 .give-check input {
@@ -1206,7 +1188,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--field);
   font-family: var(--font-body);
   font-size: 1.02rem;
   font-weight: 400;
@@ -1235,8 +1217,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .stat {
   padding: 1.35rem 1rem;
-  border-top: 2px solid var(--accent);
-  background: rgba(255, 255, 255, 0.02);
+  border-top: 3px solid var(--gold);
+  background: var(--field);
 }
 .stat-figure {
   display: block;
@@ -1244,7 +1226,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: clamp(2.3rem, 6vw, 3.4rem);
   font-weight: 700;
   line-height: 1;
-  color: var(--accent);
+  color: var(--red);
 }
 .stat-label {
   display: block;
@@ -1321,8 +1303,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   object-fit: contain;
   /* Logos arrive in every colour there is. Muting them to the page and
      lighting them up on hover keeps the belt from turning into confetti. */
-  opacity: 0.72;
-  filter: grayscale(100%) contrast(0.95) brightness(1.25);
+  opacity: 0.8;
+  filter: grayscale(100%) brightness(1.25);
   transition: opacity 0.22s, filter 0.22s, transform 0.22s;
 }
 .marquee-item a { display: flex; align-items: center; justify-content: center; height: 100%; }
@@ -1349,9 +1331,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: rgba(3, 8, 11, 0.82);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(17, 17, 17, 0.8);
   opacity: 0;
   transition: opacity 0.22s;
 }
@@ -1409,9 +1389,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin: 0;
   padding: 0.7rem 1.25rem;
   border-bottom: 1px solid var(--border-soft);
-  background: rgba(232, 129, 60, 0.08);
+  background: var(--wash);
   font-size: 0.95rem;
-  color: #c3ced6;
+  color: var(--text);
 }
 .give-modal-recap b { color: var(--accent); font-weight: 600; }
 .give-modal-recap:empty { display: none; }
