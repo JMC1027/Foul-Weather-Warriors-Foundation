@@ -138,11 +138,6 @@ const IMPACT = [];
    -------------------------------------------------------------------------- */
 const PARTNERS = [
   {
-    name: "M.O.S Energy Pouches",
-    url:  "https://www.mosnootropics.com/",
-    logo: "mos-nootropics.png"
-  },
-  {
     name: "Fuel 1 Team",
     url:  "https://fuel1team.com/",
     logo: "fuel-1-team.png"
