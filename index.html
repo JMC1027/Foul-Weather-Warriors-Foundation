@@ -30,8 +30,14 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
+
+<aside class="crisis-bar" aria-label="Immediate crisis support">
+  <span>Need support now?</span>
+  <a href="tel:988">Call 988, then press 1</a>
+  <a href="sms:838255">Text 838255</a>
+</aside>
 
 <!-- ============================ NAV ============================ -->
 <nav class="site-nav">
@@ -40,11 +46,13 @@
   </a>
   <div class="nav-right">
     <nav class="nav-links" aria-label="Primary">
+      <a href="#different">Our mission</a>
+      <a href="#sponsorship">Partner</a>
       <!-- PARKED: photo gallery. Uncomment this line and the one in the
            drawer below once there are photos to show. See README. -->
       <!-- <a href="gallery.html">Meetups</a> -->
-      <a href="https://ghaahx-t0.myshopify.com/" target="_blank" rel="noopener" data-apparel>Apparel</a>
-      <a href="#app">22-LIFE</a>
+      <a href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Shop apparel</a>
+      <a href="#app">Events on 22-LIFE</a>
     </nav>
     <!-- Every Donate link carries the real Zeffy address so it works even if
          the script does not load. CONFIG.donateUrl in site-data.js overrides it. -->
@@ -66,10 +74,13 @@
 
   <nav class="drawer-links" aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
+    <a href="#different">Our mission</a>
+    <a href="#sponsorship">Partner with us</a>
     <!-- The tee shirt store. CONFIG.apparelUrl in site-data.js overrides this. -->
-    <a href="https://ghaahx-t0.myshopify.com/" target="_blank" rel="noopener" data-apparel>Apparel</a>
+    <a href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Shop apparel</a>
     <!-- <a href="gallery.html">Meetup Photos</a> -->   <!-- PARKED: see README -->
-    <a href="#app">22-LIFE App</a>
+    <a href="#app">Events on 22-LIFE</a>
+    <a href="#get-help">Get help now</a>
   </nav>
 
   <div class="drawer-cta">
@@ -86,77 +97,22 @@
   <!-- ============================ HERO ============================ -->
   <!-- The backdrop photo is set from CONFIG.heroImage in site-data.js.
        Leave that empty and the storm gradient below shows through instead. -->
-  <header class="hero" id="top">
+  <header class="hero campaign-hero" id="top">
     <div class="hero-bg" data-hero-bg aria-hidden="true"></div>
     <div class="hero-inner">
 
-      <!-- ---------- DONATION PANEL ---------- -->
-      <!-- The amounts come from DONATION in site-data.js. Picking one here
-           opens the real Zeffy form in a window on top of the page. -->
-      <form class="give" id="give" novalidate>
-        <h2 class="sr-only">Make a donation</h2>
-
-        <div class="give-tabs" role="tablist" aria-label="Donation frequency">
-          <button type="button" class="give-tab" role="tab" data-freq="once"
-                  id="give-tab-once" aria-selected="false" aria-controls="give-body">
-            One-time
-          </button>
-          <button type="button" class="give-tab" role="tab" data-freq="monthly"
-                  id="give-tab-monthly" aria-selected="false" aria-controls="give-body">
-            <svg class="give-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9z"/></svg>
-            Monthly
-          </button>
+      <div class="campaign-copy">
+        <p class="eyebrow">Foul Weather Warriors Foundation</p>
+        <h1>Call Your Friends.</h1>
+        <p class="campaign-lede">We work to prevent veteran suicide by reducing isolation and helping veterans and service members stay connected.</p>
+        <div class="campaign-actions">
+          <a class="btn btn-primary" href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" target="_blank" rel="noopener" data-donate>Donate</a>
+          <a class="btn btn-ghost" href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Shop apparel</a>
+          <a class="campaign-event-link" href="#app">Find events on 22-LIFE <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="give-body" id="give-body" role="tabpanel">
-          <p class="give-pitch" data-give-pitch></p>
-
-          <div class="give-amounts" data-give-amounts role="group" aria-label="Suggested amounts"></div>
-
-          <div class="give-custom">
-            <span class="give-cur" aria-hidden="true">$</span>
-            <label class="sr-only" for="give-amount">Donation amount in US dollars</label>
-            <input class="give-input" id="give-amount" name="amount" type="number"
-                   inputmode="decimal" min="1" step="1" autocomplete="off" />
-            <span class="give-usd">USD</span>
-          </div>
-
-          <label class="give-check">
-            <input type="checkbox" id="give-dedicate" />
-            <span>Dedicate this donation</span>
-          </label>
-
-          <div class="give-dedication" id="give-dedication" hidden>
-            <label class="sr-only" for="give-honoree">Who is this donation in honor of?</label>
-            <input class="give-input give-input--text" id="give-honoree" type="text"
-                   maxlength="80" placeholder="In honor of&hellip;" autocomplete="off" />
-            <p class="give-hint">You&rsquo;ll be able to add this on the next screen.</p>
-          </div>
-
-          <button class="btn btn-primary btn-lg give-submit" type="submit">
-            <span data-give-cta>Donate</span>
-          </button>
-
-          <p class="give-note">
-            100% of your gift reaches the mission &mdash; our donation platform charges us nothing.
-          </p>
-        </div>
-      </form>
-
-      <!-- ---------- WORDMARK ---------- -->
-      <div class="hero-copy">
-        <h1 class="hero-wordmark">
-          <span class="hw-top">Foul Weather</span>
-          <span class="hw-main">Warriors</span>
-          <span class="hw-sub">
-            <span class="hw-sub-text">Foundation</span>
-            <span class="badge">501(c)(3) Nonprofit</span>
-          </span>
-        </h1>
-        <p class="hero-sub">
-          We fight veteran isolation through reconnection, community, and direct action.
-          We bring veterans and service members back together.
-        </p>
+      </div>
+      <div class="campaign-art" aria-hidden="true">
+        <img class="campaign-emblem" src="fwwf-round-emblem.png" alt="" width="942" height="942" />
       </div>
 
       <!-- Florida solicitation disclosure. Required wherever donations are
@@ -174,12 +130,72 @@
 
 
 
+  <section class="band support-ways" aria-labelledby="support-title">
+    <div class="wrap">
+      <p class="eyebrow">Get involved</p>
+      <h2 class="section-title" id="support-title">Stand with the people who served.</h2>
+      <div class="support-grid">
+        <article class="support-card">
+          <h3>Give once or monthly</h3>
+          <p>Help keep meetups free and support care package projects for deployed service members.</p>
+          <a href="#donate">See what your gift supports <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="support-card">
+          <h3>Shop FWWF apparel</h3>
+          <p>Wear a reminder to check in and start a conversation about why it matters.</p>
+          <a class="support-arrow" href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Browse the shop <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="support-card">
+          <h3>Become a partner</h3>
+          <p>Bring your business, organization, or family foundation into the work.</p>
+          <a href="#sponsorship">Explore sponsorship <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band community-feature" id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <p class="eyebrow">Our community</p>
+      <h2 class="section-title" id="community-title">Showing up for each other.</h2>
+      <p class="section-intro">A group photo, a morning outside, a meal together. Those are chances to catch up and make plans to see each other again.</p>
+      <div class="community-photos" data-community-content>
+        <img class="community-lead" src="fwwf-community-stage.webp" alt="A group posing together onstage with two dogs" width="1440" height="1080" loading="lazy" decoding="async" />
+        <img class="community-outdoors" src="fwwf-community-outdoors.webp" alt="Four friends standing together at an outdoor event" width="840" height="1120" loading="lazy" decoding="async" />
+        <img class="community-meal" src="fwwf-community-meal.webp" alt="Four friends gathered around a table for a meal" width="840" height="1120" loading="lazy" decoding="async" />
+      </div>
+      <a class="btn btn-ghost" href="#app">Find FWWF events on 22-LIFE</a>
+    </div>
+  </section>
+
+  <section class="band band--tint" id="get-help" aria-labelledby="help-title">
+    <div class="wrap wrap--narrow center">
+      <h2 class="section-title" id="help-title">Need support now?</h2>
+      <p class="section-intro">The Veterans Crisis Line is free, confidential, and available 24/7. No app or VA enrollment required.</p>
+      <a class="btn btn-ghost" href="tel:988">Call 988, then press 1</a>
+      <a class="btn btn-quiet" href="sms:838255">Text 838255</a>
+      <p><a href="https://www.veteranscrisisline.net/get-help-now/call/">About the Veterans Crisis Line</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="why-it-matters" aria-labelledby="why-title">
+    <div class="wrap wrap--narrow center">
+      <h2 class="section-title" id="why-title">Why we focus on isolation</h2>
+      <p class="section-intro">The U.S. Department of Veterans Affairs reported that <strong>6,488 U.S. veterans died by suicide in 2024</strong>, an average of <strong>17.7 per day</strong>.</p>
+      <p><a href="https://www.mentalhealth.va.gov/suicide_prevention/data.asp">VA national report</a></p>
+      <h3>What “Call Your Friends” means</h3>
+      <p>Check in with the people you served with, even when nothing seems wrong. Keep in touch after the first call. If someone needs more support, help them connect with the right resources.</p>
+      <p><a href="https://www.cdc.gov/suicide/resources/prevention.html">Why social connection matters for suicide prevention</a></p>
+      <a class="btn btn-ghost" href="#app">Find events on 22-LIFE</a>
+    </div>
+  </section>
+
   <!-- ============================ IMPACT ============================ -->
   <!-- Hidden until you add numbers to IMPACT in site-data.js. -->
   <section class="band impact-band" id="impact" hidden>
     <div class="wrap center">
-      <p class="eyebrow">Be their yes</p>
-      <h2 class="section-title">The mission by the numbers</h2>
+      <p class="eyebrow">Foundation activity</p>
+      <h2 class="section-title">Our work in numbers</h2>
       <div class="stat-row" data-impact></div>
       <a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" target="_blank" rel="noopener" data-donate>Donate</a>
     </div>
@@ -188,30 +204,92 @@
   <!-- ============================ DONATE ============================ -->
   <section class="band band--tint donate-band" id="donate">
     <div class="wrap wrap--narrow center">
-      <h2 class="section-title">Where your donation goes</h2>
+      <p class="eyebrow">One-time and monthly giving</p>
+      <h2 class="section-title">What your donation supports</h2>
       <p class="section-intro">
-        Your support funds free events, meetups, care packages, outdoor experiences,
-        and direct veteran support.
+        Your gift helps cover the cost of free meetups and outdoor activities, and supports care package projects for deployed service members. Choose a one-time or monthly gift on Zeffy.
       </p>
-      <p class="donate-line">The mission comes first.</p>
-      <!-- Opens the donation form in a window over the page. -->
-      <a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" target="_blank" rel="noopener" data-donate>Support the mission</a>
+      <a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" target="_blank" rel="noopener" data-donate>Donate through Zeffy</a>
     </div>
   </section>
 
-  <!-- ============================ WHAT MAKES US DIFFERENT ============================ -->
+  <section class="band shop-feature" id="apparel" aria-labelledby="apparel-title">
+    <div class="wrap shop-feature-grid">
+      <div class="shop-type" aria-hidden="true">CALL YOUR<br /><span>FRIENDS.</span></div>
+      <div>
+        <p class="eyebrow">Official FWWF apparel</p>
+        <h2 class="section-title" id="apparel-title">Put the message out there.</h2>
+        <p>Checking in can start with a conversation. FWWF apparel gives you a way to carry the message wherever you go.</p>
+        <a class="btn btn-primary" href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Shop official apparel</a>
+      </div>
+    </div>
+    <div class="wrap product-grid" data-product-content aria-label="Featured apparel">
+      <a class="product-card" href="https://ghaahx-t0.myshopify.com/products/womens-relaxed-t-shirt" target="_blank" rel="noopener">
+        <img src="https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&amp;width=352" srcset="https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&amp;width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/womens-relaxed-t-shirt-black-front-6aceb2c497aa3.jpg?v=1791931099&amp;width=832 832w" sizes="(max-width: 480px) 90vw, (max-width: 760px) 42vw, 30vw" alt="Black Call Your Friends women’s relaxed T-shirt" width="352" height="352" loading="lazy" decoding="async" />
+        <span>Call Your Friends Tee <b aria-hidden="true">→</b></span>
+      </a>
+      <a class="product-card" href="https://ghaahx-t0.myshopify.com/products/classic-hoodie" target="_blank" rel="noopener">
+        <img src="https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&amp;width=352" srcset="https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&amp;width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/unisex-classic-hoodie-black-front-6aceb6c3d12c8.jpg?v=1791932106&amp;width=832 832w" sizes="(max-width: 480px) 90vw, (max-width: 760px) 42vw, 30vw" alt="Black FWWF classic hoodie" width="352" height="352" loading="lazy" decoding="async" />
+        <span>Classic Hoodie <b aria-hidden="true">→</b></span>
+      </a>
+      <a class="product-card" href="https://ghaahx-t0.myshopify.com/products/dad-hat" target="_blank" rel="noopener">
+        <img src="https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&amp;width=352" srcset="https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&amp;width=352 352w, https://ghaahx-t0.myshopify.com/cdn/shop/files/classic-dad-hat-black-front-6aceb79a0b2ac.jpg?v=1791932326&amp;width=832 832w" sizes="(max-width: 480px) 90vw, (max-width: 760px) 42vw, 30vw" alt="Black FWWF dad hat" width="352" height="352" loading="lazy" decoding="async" />
+        <span>Dad Hat <b aria-hidden="true">→</b></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band band--tint" id="sponsorship" aria-labelledby="sponsor-title">
+    <div class="wrap sponsor-feature">
+      <div>
+        <p class="eyebrow">Corporate and major giving</p>
+        <h2 class="section-title" id="sponsor-title">Partner with FWWF.</h2>
+        <p>Businesses, family foundations, and individual donors can help us reach more veterans and service members. Talk with us about sponsoring a meetup, supporting a care package project, or making a larger gift to sustain the work.</p>
+      </div>
+      <div class="sponsor-contact">
+        <h3>Start a conversation</h3>
+        <p>For major gifts and sponsorships, email Carli Coppola, our treasurer, at <a href="mailto:CCoppola.FWWF@gmail.com?subject=FWWF%20major%20gift%20or%20sponsorship%20inquiry">CCoppola.FWWF@gmail.com</a>.</p>
+        <a class="btn btn-primary" href="mailto:CCoppola.FWWF@gmail.com?subject=FWWF%20major%20gift%20or%20sponsorship%20inquiry">Email Carli about giving</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="featured-partner" aria-labelledby="featured-partner-title">
+    <div class="wrap app-feature">
+      <a class="app-feature-art" href="https://www.mosnootropics.com/" target="_blank" rel="noopener">
+        <img src="images/partners/mos-nootropics.png" alt="Visit M.O.S. Pouches (opens in a new tab)" loading="lazy" />
+      </a>
+      <div class="app-feature-copy">
+        <p class="eyebrow">Featured Foundation partner</p>
+        <h2 class="section-title" id="featured-partner-title">M.O.S. Pouches</h2>
+        <p>We thank M.O.S. Pouches for supporting our work to bring veterans and service members together.</p>
+        <a class="btn btn-ghost" href="https://www.mosnootropics.com/" target="_blank" rel="noopener">Visit M.O.S. Pouches</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT THE FOUNDATION ============================ -->
   <section class="band" id="different">
     <div class="wrap wrap--narrow center">
-      <p class="eyebrow">Our standard</p>
-      <h2 class="section-title">What makes us different</h2>
+      <p class="eyebrow">About the Foundation</p>
+      <h2 class="section-title">Veteran-led. Volunteer-run.</h2>
       <p class="section-intro">
-        We care more about the men and women we serve than money, appearances,
-        or donor approval.
+        Foul Weather Warriors Foundation grew out of the bond its founders formed while serving with 1st Battalion, 8th Marines. Today, volunteers organize free meetups and activities where veterans and service members can build friendships and stay in touch.
       </p>
       <p class="pledge">
-        Our veterans and active duty members are the mission, and we aim to lead
-        with <em>trust and confidence.</em>
+        The goal is to build relationships people can count on long after an event ends.
       </p>
+      <h3 id="unit-history">Where our name comes from</h3>
+      <p>Foul Weather Warriors is an unofficial nickname of 1st Battalion, 8th Marines (1/8). Battalion tradition traces the name to World War II, when its Marines and Sailors earned a reputation for fighting and winning in some of the toughest conditions in the Pacific.</p>
+      <p>Our founders served with 1/8 and chose the name to carry forward what they learned there: look out for the people beside you, especially when things get hard. That’s the spirit behind <strong>Call Your Friends</strong>.</p>
+      <h3>What we do today</h3>
+      <p>Today, we bring that fighting spirit to the work of preventing suicide among veterans and active-duty service members across all branches of the U.S. Armed Forces. We focus on reducing isolation and building relationships people can count on, during and after service.</p>
+      <ul class="section-intro" style="list-style:disc;text-align:left;padding-inline-start:1.4rem">
+        <li><strong>Free meetups and outdoor activities:</strong> We give veterans and service members a place to reconnect and meet people who understand military life. Our events are listed on <a href="#app">22-LIFE</a>.</li>
+        <li><strong>Call Your Friends:</strong> We encourage people to make the call, keep checking in, and help a friend find support when they need it.</li>
+        <li><strong>Care package projects:</strong> We organize care packages for deployed service members to remind them they’re still thought of back home.</li>
+      </ul>
+      <p>Foul Weather Warriors Foundation is an independent nonprofit. It is not affiliated with or endorsed by the United States Marine Corps or the U.S. Department of Defense (also known as the Department of War).</p>
     </div>
   </section>
 
@@ -219,18 +297,15 @@
 
 
   <!-- ============================ 22-LIFE APP ============================ -->
-  <section class="band band--tint" id="app">
-    <div class="wrap wrap--narrow center">
-      <p class="eyebrow">Stay in the loop</p>
-      <!-- The heading is the app icon itself; the alt text keeps it a real
-           heading for screen readers and search engines. -->
-      <h2 class="section-title app-logo-heading">
-        <img src="images/22life-app-icon.png" alt="22-LIFE" width="320" height="320" />
-      </h2>
-      <p class="section-intro">
-        Download the 22-LIFE app for up-to-date information on FWWF meetups, free events,
-        contests, giveaways, and more.
-      </p>
+  <section class="band band--tint" id="app" aria-labelledby="app-title">
+    <div class="wrap app-feature">
+      <div class="app-feature-art">
+        <img src="images/22life-app-icon.png" alt="" width="320" height="320" loading="lazy" />
+      </div>
+      <div class="app-feature-copy">
+        <p class="eyebrow">Events and meetups</p>
+        <h2 class="section-title" id="app-title">FWWF events on 22-LIFE</h2>
+        <p>We list all FWWF meetups and events in the 22-LIFE app. Open it for event details and information on how to participate.</p>
       <div class="app-badges">
         <a class="app-badge" href="https://apps.apple.com/us/app/id6776245159"
            target="_blank" rel="noopener">
@@ -241,6 +316,7 @@
           <img src="images/badge-google-play.png" alt="Get 22-LIFE on Google Play" width="564" height="168" />
         </a>
       </div>
+      </div>
     </div>
   </section>
 
@@ -249,10 +325,10 @@
        script shows it then. An empty list keeps the whole section off the page. -->
   <section class="band" id="partners" hidden>
     <div class="wrap center">
-      <p class="eyebrow">Standing with us</p>
+      <p class="eyebrow">Community support</p>
       <h2 class="section-title">Our partners &amp; donors</h2>
       <p class="section-intro">
-        Our partners and donors help make the mission possible.
+        We thank the organizations and donors that support our work with veterans and service members.
       </p>
     </div>
 
@@ -275,6 +351,13 @@
 <!-- ============================ FOOTER ============================ -->
 <footer class="site-footer">
   <div class="wrap">
+    <nav class="footer-paths" aria-label="Get involved">
+      <a href="#different">Our mission</a>
+      <a href="#app">Events on 22-LIFE</a>
+      <a href="#donate">Give</a>
+      <a href="https://ghaahx-t0.myshopify.com/collections/all" target="_blank" rel="noopener" data-apparel>Shop apparel</a>
+      <a href="#sponsorship">Partner with us</a>
+    </nav>
     <p class="footer-legal">
       Foul Weather Warriors Foundation is a 501(c)(3) nonprofit organization. EIN <span data-ein>41-4111270</span>.<br />
       &copy; <span data-year>2026</span> Foul Weather Warriors Foundation. All rights reserved.
@@ -298,24 +381,8 @@
 </footer>
 
 
-<!-- ============================ DONATION WINDOW ============================ -->
-<!-- The real donation form, loaded in place so nobody leaves the site.
-     It only loads once somebody actually opens it. -->
-<div class="give-modal" id="give-modal" hidden>
-  <div class="give-modal-panel" role="dialog" aria-modal="true" aria-labelledby="give-modal-title">
-    <div class="give-modal-head">
-      <h2 class="give-modal-title" id="give-modal-title">Complete your donation</h2>
-      <button class="give-modal-close" id="give-modal-close" type="button" aria-label="Close donation window">&times;</button>
-    </div>
-    <p class="give-modal-recap" data-give-recap></p>
-    <div class="give-modal-frame" id="give-modal-frame"></div>
-    <p class="give-modal-foot">
-      <a href="https://www.zeffy.com/en-US/donation-form/foul-weather-warriors-donations" data-donate-raw target="_blank" rel="noopener">Form not loading? Open it in a new tab.</a>
-    </p>
-  </div>
-</div>
-
 <script src="site-data.js"></script>
 <script src="script.js"></script>
+<script src="homepage-content.js" defer></script>
 </body>
 </html>

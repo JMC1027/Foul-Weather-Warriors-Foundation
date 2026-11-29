@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FWWF Homepage Draft Editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#111;font:1rem/1.5 system-ui,sans-serif}header{background:#111;color:white;border-bottom:4px solid #f9d802;padding:1.25rem}main{max-width:72rem;margin:auto;padding:1rem}.rows{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}section,article,form{background:white;border:1px solid #ccc;padding:1rem;margin-bottom:1rem}article{margin:0}img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f5f4ef}input,button{font:inherit;padding:.55rem;max-width:100%}input{display:block;width:100%;margin:.2rem 0 .7rem}button{cursor:pointer;border:1px solid #111;background:#111;color:white;border-radius:.3rem;margin:.15rem}button:disabled{opacity:.5}a{color:#a7000d}.notice{border-left:4px solid #f9d802;padding:.8rem;background:white}h1,h2,h3{margin-top:0}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
+</style>
+<script src="homepage-content.js" defer></script>
+<script src="content-editor.js" defer></script>
+</head>
+<body>
+<header><h1>FWWF Homepage Draft Editor</h1><p>Community photos and featured Shopify products</p></header>
+<main>
+<p class="notice">This editor makes drafts in this browser. It cannot publish the website or create a Shopify listing. Download the draft and any new photo files for review. Use only photos cleared for the public website.</p>
+<p id="editor-status" role="status" aria-live="polite">Loading homepage content…</p>
+<section><h2>Community photos</h2><div id="edit-photos" class="rows"></div></section>
+<form id="add-photo">
+<h2>Add a photo</h2>
+<label>Choose a photo (JPEG, PNG, or WebP)<input type="file" required accept="image/jpeg,image/png,image/webp"></label>
+<label>Describe the photo for accessibility<input name="alt" required maxlength="200" placeholder="Friends posing together after a meetup"></label>
+<button type="submit" disabled>Add photo to draft</button>
+</form>
+<section><h2>Featured apparel</h2><div id="edit-products" class="rows"></div></section>
+<form id="add-product">
+<h2>Feature an existing Shopify product</h2>
+<label>Listing URL<input type="url" name="href" required placeholder="https://…myshopify.com/products/…"></label>
+<label>Official Shopify image URL<input type="url" name="src" required placeholder="https://…myshopify.com/cdn/shop/files/…"></label>
+<label>Title<input name="label" required maxlength="100"></label>
+<label>Describe the image<input name="alt" required maxlength="200"></label>
+<button type="submit" disabled>Add product to draft</button>
+</form>
+<section><h2>Review and hand off</h2><div class="actions"><button id="download-draft" type="button" disabled>Download homepage-content.json</button><a href="index.html">View current homepage</a></div><p>For each new photo, also use its Download image button. Send the files to Dot or the site maintainer so they can be reviewed together. Keep this tab open until your files are downloaded.</p></section>
+</main>
+</body></html>

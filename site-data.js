@@ -41,7 +41,7 @@ const CONFIG = {
   // Where the Apparel link in the menu goes (your merch store — Bonfire,
   // Shopify, etc.). While this is "" the menu shows "Apparel — Soon" and
   // it is not clickable. Paste the link and it goes live.
-  apparelUrl: "https://ghaahx-t0.myshopify.com/",
+  apparelUrl: "https://ghaahx-t0.myshopify.com/collections/all",
 
   // Social profiles. Leave "" to hide the icon entirely.
   facebook:  "https://www.facebook.com/profile.php?id=61560673681849",
@@ -136,15 +136,4 @@ const IMPACT = [];
 
    Leave the list empty and the whole section stays hidden.
    -------------------------------------------------------------------------- */
-const PARTNERS = [
-  {
-    name: "M.O.S Energy Pouches",
-    url:  "https://www.mosnootropics.com/",
-    logo: "mos-nootropics.png"
-  },
-  {
-    name: "Fuel 1 Team",
-    url:  "https://fuel1team.com/",
-    logo: "fuel-1-team.png"
-  }
-];
+const PARTNERS = [];
