@@ -1536,3 +1536,13 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   .home .campaign-copy h1 { margin-inline: auto; }
   .shop-type { font-size: clamp(2.4rem, 11vw, 4rem); }
 }
+
+/* Official store photography on the homepage. */
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.2rem); margin-top: 2rem; }
+.product-card { min-width: 0; display: grid; background: #fff; color: var(--ink); border-bottom: 3px solid var(--gold); text-decoration: none; }
+.product-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
+.product-card span { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; color: #111; font-weight: 700; }
+.product-card b { color: var(--red-dk); }
+.product-card:hover span { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .product-grid { grid-template-columns: minmax(0, 1fr); } }
