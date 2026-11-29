@@ -1467,8 +1467,7 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
 .campaign-art {
   min-width: 0; width: 100%; display: grid; place-items: center;
   padding: clamp(1rem, 3vw, 2rem);
-  min-height: 11rem; background: #1b1b1b; border: 1px solid #444;
-  border-top: 4px solid var(--gold); border-radius: var(--radius-lg);
+  min-height: 11rem;
 }
 .campaign-art img { width: 100%; height: auto; }
 /* Show only the centered square artwork from the supplied emblem image. */
