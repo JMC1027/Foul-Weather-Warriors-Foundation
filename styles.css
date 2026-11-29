@@ -1472,7 +1472,7 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
 .campaign-art img { width: 100%; height: auto; }
 /* Show only the centered square artwork from the supplied emblem image. */
 .campaign-art img.campaign-emblem {
-  width: min(100%, 16rem);
+  width: min(100%, 20rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -1497,7 +1497,7 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
   .campaign-hero .hero-inner { grid-template-columns: minmax(0, 1fr); }
   .campaign-lede { margin-inline: auto; }
   .campaign-actions, .app-feature-copy .app-badges { justify-content: center; }
-  .campaign-art { max-width: 20rem; min-height: auto; }
+  .campaign-art { max-width: 23rem; min-height: auto; }
   .app-feature { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .app-feature-art { width: min(60%, 9.5rem); margin-inline: auto; padding: 1rem; }
   .crisis-bar span { flex-basis: 100%; text-align: center; }
