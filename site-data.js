@@ -136,10 +136,4 @@ const IMPACT = [];
 
    Leave the list empty and the whole section stays hidden.
    -------------------------------------------------------------------------- */
-const PARTNERS = [
-  {
-    name: "Fuel 1 Team",
-    url:  "https://fuel1team.com/",
-    logo: "fuel-1-team.png"
-  }
-];
+const PARTNERS = [];
