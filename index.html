@@ -247,28 +247,51 @@
 
   <section class="band band--tint" id="sponsorship" aria-labelledby="sponsor-title">
     <div class="wrap">
-      <p class="eyebrow">Partner with FWWF</p>
-      <h2 class="section-title" id="sponsor-title">Help veterans find their people again.</h2>
-      <p class="section-intro">When veterans have a place to go and people expecting to see them, it’s easier to stay connected. Our regional and national partnerships help create more of those opportunities. We’ll work with you to find a project that fits your organization and the people you want to serve.</p>
+      <p class="eyebrow">Corporate and community partnerships</p>
+      <h2 class="section-title" id="sponsor-title">Help veterans stay connected.</h2>
+      <p class="section-intro">Partner with Foul Weather Warriors Foundation to give veterans more places to meet, more opportunities to reconnect, and a community they can count on between events. We’ll help your business or organization choose work that fits the communities you want to serve.</p>
       <div class="sponsor-options">
         <article class="support-card">
           <h3>Regional partnerships</h3>
-          <p>Help bring veterans together in a community you know. Support a local meetup, an outdoor activity, or a series of gatherings that gives people a reason to keep coming back.</p>
-          <p>Depending on the event, we can also talk about ways for your team to volunteer.</p>
+          <ul>
+            <li><strong>Support your community:</strong> Help fund a local meetup, an outdoor activity, or a series of gatherings.</li>
+            <li><strong>Involve your team:</strong> Explore employee volunteering where the event can accommodate it.</li>
+            <li><strong>Be recognized locally:</strong> Packages can include recognition on agreed event materials or in an event recap.</li>
+          </ul>
         </article>
         <article class="support-card">
           <h3>National partnerships</h3>
-          <p>Help us grow efforts like Call Your Friends or care packages for deployed service members. We can discuss supporting a campaign across multiple communities or involving your team through employee giving or volunteering.</p>
+          <ul>
+            <li><strong>Support a broader initiative:</strong> Help us grow Call Your Friends, care packages for deployed service members, or a series of events across communities.</li>
+            <li><strong>Engage employees:</strong> Explore a matching-gift campaign, employee giving, or a team volunteer project.</li>
+            <li><strong>Share the work:</strong> Packages can include agreed website or campaign recognition and an update on the activities you helped make possible.</li>
+          </ul>
         </article>
       </div>
-      <div class="sponsor-contact sponsor-inquiry">
-        <div>
-          <h3>Ask Carli about partnership packages</h3>
-          <p>Whether you have a project in mind or want to see what’s possible, email Carli Coppola, our treasurer. She can walk you through what each package supports, what’s included, and how we’ll keep you updated.</p>
-          <p>Any promotional placement is agreed in writing as part of a paid sponsorship package. It isn’t included with a charitable gift.</p>
-          <p><a href="mailto:CCoppola.FWWF@gmail.com?subject=FWWF%20partnership%20inquiry">CCoppola.FWWF@gmail.com</a></p>
-        </div>
-        <a class="btn btn-primary" href="mailto:CCoppola.FWWF@gmail.com?subject=FWWF%20partnership%20inquiry">Ask about partnership packages</a>
+      <p>We’ll agree on the scope, timing, reporting, and any promotional placement before the partnership begins. Promotional placement is available through sponsorship packages and is separate from a charitable gift.</p>
+      <div class="sponsor-contact">
+        <h3 id="partnership-inquiry">Tell us about your organization</h3>
+        <p>Share what you’re interested in below. Our treasurer will follow up to arrange an introductory meeting and walk you through the packages and what’s included.</p>
+        <form class="partnership-form" name="partnership-inquiries" method="POST" action="/partnership-thank-you.html" data-netlify="true" netlify-honeypot="website-check" aria-labelledby="partnership-inquiry">
+          <input type="hidden" name="form-name" value="partnership-inquiries">
+          <p hidden><label>Leave this field empty <input name="website-check" tabindex="-1" autocomplete="off"></label></p>
+          <div class="partnership-fields">
+            <label>Full name <span>(required)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+            <label>Organization <span>(required)</span><input name="organization" autocomplete="organization" required maxlength="160"></label>
+            <label>Work email <span>(required)</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label>Partnership interest <span>(required)</span>
+              <select name="interest" required>
+                <option value="">Select one</option><option>Regional partnership</option><option>National partnership</option><option>Employee giving or matching gifts</option><option>Major gift</option><option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Community or region <span>(optional)</span><input name="region" maxlength="160"></label>
+          </div>
+          <label>What would you like to discuss? <span>(optional)</span><textarea name="message" rows="4" maxlength="2000" placeholder="Tell us what you’d like to support, your timing, or when you’re free to talk."></textarea></label>
+          <p class="partnership-note">We’ll use the information you provide to respond to your inquiry. Please don’t include payment details or personal health information.</p>
+          <p class="partnership-note" id="form-preview-status">Preview only. Submissions will open after email delivery is configured and tested.</p>
+          <button class="btn btn-primary" type="submit" disabled aria-describedby="form-preview-status">Send partnership inquiry</button>
+        </form>
       </div>
     </div>
   </section>

@@ -1569,3 +1569,16 @@ body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1rem; }
 .sponsor-inquiry > div { flex:1 1 23rem; min-width:0; overflow-wrap:anywhere; }
 .sponsor-inquiry p:last-child { margin-bottom:0; }
 @media(max-width:700px) { .sponsor-options { grid-template-columns:minmax(0,1fr); } }
+
+/* Partnership inquiry */
+.partnership-form { margin-top: 1.3rem; }
+.partnership-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.25rem; margin-bottom: 1rem; }
+.partnership-form label { display: block; font-weight: 700; }
+.partnership-form label span { color: #555; font-weight: 400; font-size: .9rem; }
+.partnership-form input:not([type=hidden]), .partnership-form select, .partnership-form textarea { display: block; width: 100%; min-width: 0; margin-top: .35rem; padding: .65rem .75rem; border: 1px solid #888; border-radius: .3rem; background: #fff; color: #111; font: inherit; font-weight: 400; }
+.partnership-form textarea { resize: vertical; }
+.partnership-form [hidden] { display: none; }
+.partnership-form .btn { background: var(--red-dk); border-color: var(--red-dk); color: white; }
+.partnership-form .btn:disabled { cursor: not-allowed; background: #575757; border-color: #575757; transform: none; }
+.partnership-note { font-size: .92rem; color: #444; }
+@media (max-width: 600px) { .partnership-fields { grid-template-columns: minmax(0,1fr); } }
