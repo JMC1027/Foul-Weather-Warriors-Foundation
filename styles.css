@@ -21,8 +21,8 @@
   --gold-lt:    #ffe85c;
   --ink:        #111111;   /* header, footer, body text */
 
-  --bg:         var(--ink);/* page base: near-black throughout */
-  --bg-tint:    var(--ink);/* section bands: same as the page, no alternating shade */
+  --bg:         #ffffff;   /* main reading areas */
+  --bg-tint:    #f5f4ef;   /* alternate light section bands */
   --bg-deep:    var(--ink);
   --danger:     #d1483a;
 
@@ -37,16 +37,15 @@
   --font-body:    'Barlow Condensed', 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Light surfaces: the two white cards that sit on the dark page (the
-   donation panel and the donation window). */
-.give, .give-modal-panel {
+/* Light reading areas and cards. */
+:root, .hero-copy, .give, .give-modal-panel {
   --surface:    #ffffff;
   --surface-2:  #f1f1ee;
   --surface-3:  #fafaf8;
   --field:      #fafaf8;
   --text:       #111111;
   --muted:      #595959;
-  --border:     #d6d6d2;
+  --border:     #a8a8a2;
   --border-soft:#dededa;
   --accent:     var(--red-dk);
   --accent-lt:  var(--red);
@@ -58,9 +57,8 @@
 /* color-scheme keeps the checkbox and inputs inside the white cards light */
 .give, .give-modal-panel { color: var(--text); color-scheme: light; }
 
-/* Dark surfaces: the whole page. Gold is the accent for small text and
-   links, since small red text is too dim on near-black. */
-:root, .site-nav, .drawer, .hero, .site-footer, .lightbox, .setup-panel {
+/* Dark chrome and photo backdrop. Gold keeps small links legible here. */
+.site-nav, .drawer, .hero, .site-footer, .lightbox, .setup-panel {
   --surface:    #1b1b1b;
   --surface-2:  #1b1b1b;
   --surface-3:  #242424;
@@ -76,6 +74,7 @@
   --wash-strong:rgba(249, 216, 2, 0.18);
   --shadow:     0 18px 50px rgba(0, 0, 0, 0.55);
   color: var(--text);
+  color-scheme: dark;
 }
 
 
@@ -84,7 +83,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
   /* keeps anchored sections clear of the sticky nav */
   scroll-padding-top: 5.5rem;
 }
@@ -479,12 +478,25 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: center;
 }
 
-.hero-copy { min-width: 0; }
+.hero-copy {
+  min-width: 0;
+  padding: clamp(1rem, 3.3vw, 2rem);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  color-scheme: light;
+}
+
+.hero-copy .hw-top, .hero-copy .hw-sub-text { color: var(--ink); }
+.hero-copy .badge { color: var(--red-dk); }
+.hero-copy .hero-support { margin-top: 1.2rem; }
 
 .hero-sub {
   max-width: 46ch;
   font-size: 1.15rem;
-  color: #e6e6e6;
+  color: var(--muted);
   margin-bottom: 0;
 }
 
@@ -887,7 +899,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.3;
   color: var(--text);
 }
-.pledge em { color: var(--red); font-style: normal; }
+.pledge em { color: var(--red-dk); font-style: normal; }
 
 /* App store badges */
 .app-badges {
