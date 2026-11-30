@@ -1,0 +1,22 @@
+/* Scoped styles: no changes to the foundation’s default navigation or crisis bar. */
+.gta-wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
+.gta-hero{color:#fffdf6;padding:clamp(1.9rem,6vw,5rem) 0;background:radial-gradient(ellipse at 78% 100%,#78173f,transparent 63%),linear-gradient(116deg,#17141d 22%,#31163e 65%,#47204b);border-block:3px solid #f9d802}
+.gta-grid{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
+.gta-kicker{color:#f9d802;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .75rem}
+.gta-title{color:#fffdf6;font-family:var(--font-display,system-ui);font-weight:900;font-size:clamp(3rem,8vw,7.2rem);letter-spacing:-.05em;line-height:.92;margin:0 0 1rem}
+.gta-art{font:900 clamp(7rem,22vw,24rem)/.75 system-ui,sans-serif;letter-spacing:-.16em;display:block;padding:0 .15em .12em 0;text-align:center;color:#fe8393;text-shadow:5px 5px 0 #2a0f34}
+@supports(background-clip:text){.gta-art{background:linear-gradient(150deg,#ffc873 22%,#fb7091 53%,#ba79ff 85%);background-clip:text;color:transparent;text-shadow:none}}
+.gta-date{color:#fffdf6;font-weight:800;font-size:clamp(1.02rem,2.4vw,1.25rem);margin:.6rem 0}
+.gta-lead,.gta-note{color:#fffdf6;max-width:55ch;line-height:1.5}
+.gta-note{font-size:.88rem}
+.gta-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.1rem 0}
+.gta-prizes{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;padding:0;margin:1rem 0;color:#fffdf6}
+.gta-prizes li{border:1px solid #b985ad;border-radius:.3rem;padding:.5rem .7rem;font-weight:800}
+.gta-section{padding:clamp(1.6rem,5vw,4.5rem) 0;background:#fffaf1;color:#17141d;border-bottom:1px solid #e4dbcc}
+.gta-section .gta-kicker{color:#861d38}
+.gta-section h2{color:#17141d;margin:0 0 .75rem;font-size:clamp(1.6rem,4vw,2.7rem)}
+.gta-section p,.gta-section li{max-width:66ch}
+.gta-status{padding:.9rem 1rem;border-left:.3rem solid #891937;background:#f4e5e8;color:#32172e}
+.gta-footer{padding:1rem 0;color:#fffdf6;background:#17141d}
+.gta-footer a{color:#f9d802}
+@media(max-width:660px){.gta-grid{grid-template-columns:1fr}.gta-art{display:none}.gta-title{max-width:none}}
